@@ -1,3 +1,12 @@
+## [1.2.4]
+
+### Added
+- New config option to disable fishing without bait.
+- Support for `FabricTooltipFlag#shouldDisplayAllInformation`, used by recipe viewers to index tooltips.
+
+### Fixed
+- Removed use of deprecated RRV API.
+
 ## [1.2.3]
 
 - Fixed incorrectly formatted loot tables.
