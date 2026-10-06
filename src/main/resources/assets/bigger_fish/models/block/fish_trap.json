@@ -1,4 +1,5 @@
 {
+    "render_type": "cutout",
     "parent": "block/block",
     "textures": {
         "particle": "bigger_fish:block/fish_trap_side",
