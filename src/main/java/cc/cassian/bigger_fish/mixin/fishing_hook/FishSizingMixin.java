@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(FishingHook.class)
 public class FishSizingMixin {
     @Inject(method = "retrieve", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/item/ItemEntity;<init>(Lnet/minecraft/world/level/Level;DDDLnet/minecraft/world/item/ItemStack;)V"))
-    private void randomizedFish(ItemStack fishingRod, CallbackInfoReturnable<Integer> cir, @Local(ordinal = 1) LocalRef<ItemStack> stackLocalRef) {
+    private void randomizedFish(ItemStack fishingRod, CallbackInfoReturnable<Integer> cir, @Local(name = "itemStack") LocalRef<ItemStack> stackLocalRef) {
         if (BiggerFishMod.CONFIG.gameplay.fishSizes.value()) {
             var hook =  (FishingHook) (Object) this;
             ItemStack fishStack = stackLocalRef.get();

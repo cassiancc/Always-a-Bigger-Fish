@@ -36,19 +36,6 @@ public class FishingClientRecipeType implements ReliableClientRecipeType {
     }
 
     @Override
-    public int getSlotCount() {
-        return 1;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        //Tell RRV where your slots are located by calling slotDefinition.addItemSlot();
-        //NOTE: Slot position is relative to your gui texture
-
-        slotDefinition.addItemSlot(0, (getDisplayWidth()/2)-5, 65);
-    }
-
-    @Override
     public Identifier getId() {
         return BiggerFishMod.of("fishing");
     }

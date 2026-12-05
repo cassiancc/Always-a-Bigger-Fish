@@ -1,7 +1,7 @@
 package cc.cassian.bigger_fish.helpers;
 
 import cc.cassian.bigger_fish.BiggerFishMod;
-import cc.cassian.bigger_fish.Platform;
+import cc.cassian.bigger_fish.DataAttachments;
 import cc.cassian.bigger_fish.client.BiggerFishModClient;
 import cc.cassian.bigger_fish.components.FishingLoot;
 import cc.cassian.bigger_fish.components.HookEffects;
@@ -43,7 +43,7 @@ public class ModHelpers {
 
     public static ItemStack setRandomFishSize(ItemStack itemStack, RandomSource hook) {
         if (itemStack.is(BiggerFishTags.FISH) && BiggerFishMod.CONFIG.gameplay.fishSizes.value()) {
-			itemStack.set(BiggerFishComponentTypes.SIZE.get(), ModHelpers.getRandomFishSize(hook));
+			itemStack.set(BiggerFishComponentTypes.SIZE, ModHelpers.getRandomFishSize(hook));
         }
         return itemStack;
     }
@@ -73,20 +73,20 @@ public class ModHelpers {
     }
 
     public static boolean isAllowedInBaitedRod(ItemStack stack) {
-        return stack.is(BiggerFishTags.ALLOWED_IN_BAITED_ROD) || stack.has(BiggerFishComponentTypes.FISHING_LOOT.get());
+        return stack.is(BiggerFishTags.ALLOWED_IN_BAITED_ROD) || stack.has(BiggerFishComponentTypes.FISHING_LOOT);
     }
 
     public static String getHookData(ItemStack item) {
         if (item.has(DataComponents.BUNDLE_CONTENTS)) {
             BundleContents bundleContents = item.get(DataComponents.BUNDLE_CONTENTS);
             if (bundleContents != null && !bundleContents.isEmpty())
-                return bundleContents.items().getFirst().getOrDefault(BiggerFishComponentTypes.HOOK_EFFECTS.get(), HookEffects.VANILLA).effect();
+                return bundleContents.items().getFirst().getOrDefault(BiggerFishComponentTypes.HOOK_EFFECTS, HookEffects.VANILLA).effect();
         }
         return "";
     }
 
     public static Boolean isLavaHook(FishingHook hook) {
-        return Platform.INSTANCE.getHookData(hook).equals("netherite");
+        return DataAttachments.getHookData(hook).equals("netherite");
     }
 
     public static boolean hasShiftDown(TooltipFlag tooltipFlag) {
@@ -108,8 +108,8 @@ public class ModHelpers {
         if (BiggerFishMod.CONFIG.gameplay.biomeFishing.value() || catchesBiggerFish) {
             if (bait != null) {
                 // check for the fishing loot table component
-                if (bait.has(BiggerFishComponentTypes.FISHING_LOOT.get())) {
-                    FishingLoot identifier = bait.get(BiggerFishComponentTypes.FISHING_LOOT.get());
+                if (bait.has(BiggerFishComponentTypes.FISHING_LOOT)) {
+                    FishingLoot identifier = bait.get(BiggerFishComponentTypes.FISHING_LOOT);
                     assert identifier != null;
                     return ResourceKey.create(Registries.LOOT_TABLE, identifier.lootTable());
                 }

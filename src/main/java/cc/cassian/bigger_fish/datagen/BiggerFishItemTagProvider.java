@@ -2,22 +2,17 @@ package cc.cassian.bigger_fish.datagen;
 
 //? fabric {
 
-import cc.cassian.bigger_fish.BiggerFishMod;
+import cc.cassian.asphodel.fabric.datagen.MultiversionedItemTagsProvider;
 import cc.cassian.bigger_fish.registry.BiggerFishItems;
 import cc.cassian.bigger_fish.registry.BiggerFishTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.tags.TagAppender;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagBuilder;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 
 import java.util.concurrent.CompletableFuture;
-import java.util.function.Supplier;
 
 import static cc.cassian.bigger_fish.BiggerFishMod.of;
 import static cc.cassian.bigger_fish.registry.BiggerFishItems.*;
@@ -26,7 +21,7 @@ import static net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags.*;
 import static net.minecraft.tags.ItemTags.*;
 import static net.minecraft.world.item.Items.*;
 
-public class BiggerFishItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
+public class BiggerFishItemTagProvider extends MultiversionedItemTagsProvider {
 	public BiggerFishItemTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
 		super(output, registriesFuture);
 	}
@@ -397,57 +392,6 @@ public class BiggerFishItemTagProvider extends FabricTagsProvider.ItemTagsProvid
 				.addOptional(of("upgrade_aquatic", "lionfish"))
 		;
 
-	}
-
-	public class BiggerFishTagBuilder {
-		//? if >1.21.2 {
-		private TagAppender<Item> valueLookupBuilder;
-		//?} else {
-		/*private FabricTagProvider<Item>.FabricTagBuilder valueLookupBuilder;
-		*///?}
-
-		private TagBuilder rawBuilder;
-
-		public BiggerFishTagBuilder(TagKey<Item> tag) {
-			//? if >1.21.2 {
-			this.valueLookupBuilder = builder(tag);
-			//?} else {
-			/*this.valueLookupBuilder = getOrCreateTagBuilder(tag);
-			*///?}
-
-			this.rawBuilder = getOrCreateRawBuilder(tag);
-		}
-
-		public BiggerFishTagBuilder add(Item item) {
-			valueLookupBuilder = valueLookupBuilder.add(item.builtInRegistryHolder().key());
-			return this;
-		}
-
-		public BiggerFishTagBuilder add(Supplier<Item> item) {
-			valueLookupBuilder = valueLookupBuilder.add(item.get().builtInRegistryHolder().key());
-			return this;
-		}
-
-		public BiggerFishTagBuilder addOptionalTag(TagKey<Item> itemTagKey) {
-			valueLookupBuilder = valueLookupBuilder.addOptionalTag(itemTagKey);
-			return this;
-		}
-
-		public BiggerFishTagBuilder add(Item... items) {
-			for (Item item : items) {
-				add(item);
-			}
-			return this;
-		}
-
-		public BiggerFishTagBuilder addOptional(Identifier item) {
-			rawBuilder = rawBuilder.addOptionalElement(item);
-			return this;
-		}
-	}
-
-	private BiggerFishTagBuilder tagBuilder(TagKey<Item> tag) {
-		return new BiggerFishTagBuilder(tag);
 	}
 
 	private Identifier aquaculture(String id) {

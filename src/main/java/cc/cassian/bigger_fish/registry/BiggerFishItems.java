@@ -9,21 +9,16 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.food.Foods;
-import net.minecraft.world.item.BundleItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.BundleContents;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
-import java.util.function.Supplier;
-
-import static cc.cassian.bigger_fish.registry.BiggerFishTags.*;
 
 public class BiggerFishItems {
     public static final ArrayList<Item> FISH = new ArrayList<>();
@@ -115,10 +110,10 @@ public class BiggerFishItems {
     public static final Item WHITE_CAVEFISH = createFish("white_cavefish");
 
     // Bait
-    public static final Item WORM = createItem("worm", new Item.Properties().component(BiggerFishComponentTypes.FISHING_LOOT.get(), FishingLoot.parse("bigger_fish:gameplay/tier_one_fishing")));
-    public static final Item LEECH = CommonRegistry.registerItem("leech", ()->new LeechItem(properties("leech")
+    public static final Item WORM = BiggerFishMod.REGISTRY.registerItem("worm", Item::new, new Item.Properties().component(BiggerFishComponentTypes.FISHING_LOOT, FishingLoot.parse("bigger_fish:gameplay/tier_one_fishing")));
+    public static final Item LEECH = BiggerFishMod.REGISTRY.registerItem("leech", new LeechItem(properties("leech")
            .useCooldown(0.5F)
-            .component(BiggerFishComponentTypes.FISHING_LOOT.get(), FishingLoot.parse("bigger_fish:gameplay/tier_two_fishing"))));
+            .component(BiggerFishComponentTypes.FISHING_LOOT, FishingLoot.parse("bigger_fish:gameplay/tier_two_fishing"))));
 
     // Food
     public static final Item FRIED_FISH = createFood("fried_fish", 5, 0.6f);
@@ -132,75 +127,56 @@ public class BiggerFishItems {
     public static final Item SUSHI = createFood("sushi", 5, 0.6f);
 
     // Tools
-    public static final Item COPPER_ROD = CommonRegistry.registerItem("copper_rod", ()->new BaitedRodItem(getCopperRodProperties()));
+    public static final Item COPPER_ROD = BiggerFishMod.REGISTRY.registerItem("copper_rod", new BaitedRodItem(getCopperRodProperties()));
 
-    public static final Item COPPER_HOOK = createItem("copper_hook", Item::new, new Item.Properties()
+    public static final Item COPPER_HOOK = BiggerFishMod.REGISTRY.registerItem("copper_hook", Item::new, new Item.Properties()
             .repairable(ItemTags.COPPER_TOOL_MATERIALS)
-            .component(BiggerFishComponentTypes.HOOK_EFFECTS.get(), HookEffects.COPPER)
-            .component(BiggerFishComponentTypes.FISHING_LOOT.get(), FishingLoot.parse("bigger_fish:gameplay/tier_one_fishing"))
+            .component(BiggerFishComponentTypes.HOOK_EFFECTS, HookEffects.COPPER)
+            .component(BiggerFishComponentTypes.FISHING_LOOT, FishingLoot.parse("bigger_fish:gameplay/tier_one_fishing"))
             .durability(64));
 
-    public static final Item DIAMOND_HOOK = createItem("diamond_hook", Item::new, new Item.Properties()
+    public static final Item DIAMOND_HOOK = BiggerFishMod.REGISTRY.registerItem("diamond_hook", Item::new, new Item.Properties()
             .repairable(ItemTags.DIAMOND_TOOL_MATERIALS)
-            .component(BiggerFishComponentTypes.HOOK_EFFECTS.get(), HookEffects.TREASURE)
-            .component(BiggerFishComponentTypes.FISHING_LOOT.get(), FishingLoot.parse("bigger_fish:gameplay/treasure_fishing"))
+            .component(BiggerFishComponentTypes.HOOK_EFFECTS, HookEffects.TREASURE)
+            .component(BiggerFishComponentTypes.FISHING_LOOT, FishingLoot.parse("bigger_fish:gameplay/treasure_fishing"))
             .durability(128));
 
-    public static final Item NETHERITE_HOOK = createItem("netherite_hook", Item::new, new Item.Properties()
+    public static final Item NETHERITE_HOOK = BiggerFishMod.REGISTRY.registerItem("netherite_hook", Item::new, new Item.Properties()
             .repairable(ItemTags.NETHERITE_TOOL_MATERIALS)
-            .component(BiggerFishComponentTypes.HOOK_EFFECTS.get(), HookEffects.NETHERITE)
+            .component(BiggerFishComponentTypes.HOOK_EFFECTS, HookEffects.NETHERITE)
             .durability(512));
 
-    public static final Item GRAPPLING_HOOK = createItem("grappling_hook", Item::new, new Item.Properties()
+    public static final Item GRAPPLING_HOOK = BiggerFishMod.REGISTRY.registerItem("grappling_hook", Item::new, new Item.Properties()
             .repairable(ItemTags.IRON_TOOL_MATERIALS)
-            .component(BiggerFishComponentTypes.HOOK_EFFECTS.get(), HookEffects.GRAPPLING)
+            .component(BiggerFishComponentTypes.HOOK_EFFECTS, HookEffects.GRAPPLING)
             .durability(128));
 
-    public static final Item STICKY_GRAPPLING_HOOK = createItem("sticky_grappling_hook", Item::new, new Item.Properties()
+    public static final Item STICKY_GRAPPLING_HOOK = BiggerFishMod.REGISTRY.registerItem("sticky_grappling_hook", Item::new, new Item.Properties()
             .repairable(ItemTags.IRON_TOOL_MATERIALS)
-            .component(BiggerFishComponentTypes.HOOK_EFFECTS.get(), HookEffects.STICKY_GRAPPLING)
+            .component(BiggerFishComponentTypes.HOOK_EFFECTS, HookEffects.STICKY_GRAPPLING)
             .durability(128));
 
-    public static Item FISH_BARREL = createItem("fish_barrel", FishBarrelItem::new, new Item.Properties().useBlockDescriptionPrefix().component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY).stacksTo(1));
-    public static Item FISH_TRAP = createItem("fish_trap", FishTrapItem::new, new Item.Properties().useBlockDescriptionPrefix().component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY).stacksTo(1));
+    public static Item FISH_BARREL = BiggerFishMod.REGISTRY.registerItem("fish_barrel", FishBarrelItem::new, new Item.Properties().useBlockDescriptionPrefix().component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY).stacksTo(1));
+    public static Item FISH_TRAP = BiggerFishMod.REGISTRY.registerItem("fish_trap", FishTrapItem::new, new Item.Properties().useBlockDescriptionPrefix().component(DataComponents.BUNDLE_CONTENTS, BundleContents.EMPTY).stacksTo(1));
 
 
     // JUNK
-    public static final Item CAN = createItem("can");
-    public static final Item FISH_BONES = createItem("fish_bones");
+    public static final Item CAN = registerItem("can");
+    public static final Item FISH_BONES = registerItem("fish_bones");
 
     public static List<Item> INGREDIENTS = List.of(WORM, LEECH, CAN, FISH_BONES);
     public static List<Item> TOOLS = List.of(COPPER_ROD, DIAMOND_HOOK, NETHERITE_HOOK, GRAPPLING_HOOK, STICKY_GRAPPLING_HOOK, FISH_BARREL, FISH_TRAP);
 
-    private static Item createItem(String id) {
+    private static Item registerItem(String id) {
         return registerItem(id, properties(id));
     }
 
-    public static <T extends Item> T createItem(String name, Function<Item.Properties, T> itemFactory, Item.Properties settings) {
-        // Create the item key.
-        ResourceKey<Item> itemKey = key(name);
-
-        // Create the item instance.
-        T item = itemFactory.apply(settings.setId(itemKey));
-
-        // Register the item.
-        Registry.register(BuiltInRegistries.ITEM, itemKey, item);
-
-        return item;
-    }
-
-    private static Item createItem(String id, Item.Properties properties) {
-        return registerItem(id, properties
-                    .setId(key(id))
-        );
-    }
-
-    private static ResourceKey<Item> key(String name) {
-        return ResourceKey.create(Registries.ITEM, BiggerFishMod.of(name));
+    private static Item registerItem(String id, Item.Properties properties) {
+        return BiggerFishMod.REGISTRY.registerItem(id, new Item(properties));
     }
 
     private static Item createFish(String id) {
-        Item fish = registerItem(id, properties(id).food(Foods.COD).component(BiggerFishComponentTypes.FISHING_LOOT.get(), FishingLoot.parse("bigger_fish:gameplay/tier_three_fishing")));
+        Item fish = registerItem(id, properties(id).food(Foods.COD).component(BiggerFishComponentTypes.FISHING_LOOT, FishingLoot.parse("bigger_fish:gameplay/tier_three_fishing")));
         FISH.add(fish);
         return fish;
     }
@@ -209,7 +185,7 @@ public class BiggerFishItems {
         if (!fireproof) {
             return createFish(id);
         } else {
-            Item fish = registerItem(id, properties(id).component(BiggerFishComponentTypes.FISHING_LOOT.get(), FishingLoot.parse("bigger_fish:gameplay/tier_three_fishing")).fireResistant().food(Foods.COD));
+            Item fish = registerItem(id, properties(id).component(BiggerFishComponentTypes.FISHING_LOOT, FishingLoot.parse("bigger_fish:gameplay/tier_three_fishing")).fireResistant().food(Foods.COD));
             FISH.add(fish);
             return fish;
         }
@@ -229,12 +205,8 @@ public class BiggerFishItems {
         return fish;
     }
 
-    private static Item registerItem(String id, Item.Properties properties) {
-        return CommonRegistry.registerItem(id, () -> new Item(properties));
-    }
-
     private static Item.Properties properties(String id) {
-        return new Item.Properties().setId(key(id));
+        return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, BiggerFishMod.of(id)));
     }
 
     private static Item.Properties getCopperRodProperties() {

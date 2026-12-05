@@ -1,6 +1,6 @@
 package cc.cassian.bigger_fish.compat;
 
-import  cc.cassian.bigger_fish.Platform;
+import cc.cassian.asphodel.Platform;
 
 public class ModCompat {
     public static final boolean FARMERS_DELIGHT = Platform.INSTANCE.isModLoaded("farmersdelight");

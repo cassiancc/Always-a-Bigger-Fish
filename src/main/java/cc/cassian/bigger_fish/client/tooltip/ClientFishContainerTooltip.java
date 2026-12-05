@@ -93,7 +93,7 @@ public class ClientFishContainerTooltip extends ClientBundleTooltip {
             ClientTooltipComponent selectedItemNameTooltip = ClientTooltipComponent.create(selectedItemName.getVisualOrderText());
             tooltip.add(selectedItemNameTooltip);
             // fish size
-            FishSize fishSize = itemStack.get(BiggerFishComponentTypes.SIZE.get());
+            FishSize fishSize = itemStack.get(BiggerFishComponentTypes.SIZE);
             if (fishSize != null) {
 				ClientTooltipComponent fishSizeClientTooltip = ClientTooltipComponent.create(fishSize.getComponent().getVisualOrderText());
                 tooltip.add(fishSizeClientTooltip);
@@ -105,7 +105,7 @@ public class ClientFishContainerTooltip extends ClientBundleTooltip {
                     y - (tooltip.size() * 15),
                     DefaultTooltipPositioner.INSTANCE,
                     itemStack.get(DataComponents.TOOLTIP_STYLE),
-                    false
+                    0
             );
         }
     }

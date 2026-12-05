@@ -18,8 +18,6 @@ import java.util.Map;
 @DisplayName("There's Always a Bigger Fish")
 public class ModConfig extends ReflectiveConfig {
 
-
-
     public final GameplayOptions gameplay = new GameplayOptions();
     public static class GameplayOptions extends Section {
         @Comment("When using a vanilla Fishing Rod, replace vanilla's fishing loot table with biome specific fishing.")

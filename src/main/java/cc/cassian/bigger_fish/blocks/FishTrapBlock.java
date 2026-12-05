@@ -1,10 +1,7 @@
 package cc.cassian.bigger_fish.blocks;
 
-import cc.cassian.bigger_fish.BiggerFishMod;
-import cc.cassian.bigger_fish.Platform;
 import cc.cassian.bigger_fish.blocks.entity.FishTrapBlockEntity;
 import cc.cassian.bigger_fish.helpers.ModHelpers;
-import com.mojang.serialization.MapCodec;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -142,7 +139,7 @@ public class FishTrapBlock extends FishContainerBlock implements SimpleWaterlogg
 
 	@Override
 	protected FluidState getFluidState(final BlockState state) {
-		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(true) : super.getFluidState(state);
+		return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
 	}
 
 	@Override

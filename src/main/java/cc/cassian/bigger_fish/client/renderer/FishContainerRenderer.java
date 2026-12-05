@@ -53,7 +53,7 @@ public class FishContainerRenderer implements BlockEntityRenderer<FishContainerB
 		state.items.clear();
 		if (!items.isEmpty()) {
 			items.forEach(itemStack -> {
-				itemStack.set(BiggerFishComponentTypes.SIZE.get(), new FishSize(15)); // hide scale when rendering as it looks terrible otherwise
+				itemStack.set(BiggerFishComponentTypes.SIZE, new FishSize(15)); // hide scale when rendering as it looks terrible otherwise
 				ItemStackRenderState itemStackRenderState = new ItemStackRenderState();
 				this.itemRenderer.updateForTopItem(itemStackRenderState, itemStack, ItemDisplayContext.FIXED, blockEntity.getLevel(), null, k);
 				state.items.add(itemStackRenderState);

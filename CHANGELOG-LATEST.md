@@ -1,2 +1,3 @@
-### Fixed
-- Outdated recipe format on 26.3.
+### Changed
+- Added support for 26.4.
+- Now requires Asphodel API.

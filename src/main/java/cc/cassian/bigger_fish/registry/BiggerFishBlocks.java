@@ -14,22 +14,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import java.util.function.Function;
 
 public class BiggerFishBlocks {
-	public static final Block FISH_BARREL = register("fish_barrel", FishBarrelBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL));
-	public static final Block FISH_TRAP = register("fish_trap", FishTrapBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).randomTicks().noOcclusion());
-
-
-	private static Block register(String name, Function<BlockBehaviour.Properties, Block> blockFactory, BlockBehaviour.Properties settings) {
-		// Create a registry key for the block
-		ResourceKey<Block> blockKey = key(name);
-		// Create the block instance
-		Block block = blockFactory.apply(settings.setId(blockKey));
-
-		return Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
-	}
-
-	private static ResourceKey<Block> key(String name) {
-		return ResourceKey.create(Registries.BLOCK, BiggerFishMod.of(name));
-	}
+	public static final Block FISH_BARREL = BiggerFishMod.REGISTRY.registerBlock("fish_barrel", FishBarrelBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL));
+	public static final Block FISH_TRAP = BiggerFishMod.REGISTRY.registerBlock("fish_trap", FishTrapBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).randomTicks().noOcclusion());
 
 	public static void touch() {
 

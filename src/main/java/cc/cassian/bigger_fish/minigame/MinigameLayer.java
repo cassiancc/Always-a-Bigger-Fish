@@ -1,12 +1,13 @@
 package cc.cassian.bigger_fish.minigame;
 
+import cc.cassian.asphodel.client.util.HudUtils;
 import cc.cassian.bigger_fish.BiggerFishMod;
 import cc.cassian.bigger_fish.registry.BiggerFishTags;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 //? if >1.21.6 {
-import net.minecraft.client.renderer.RenderPipelines;
 import static net.minecraft.util.ARGB.color;
 //?} else {
 /*import static net.minecraft.util.FastColor.ABGR32.color;
@@ -33,12 +34,7 @@ public class MinigameLayer {
             int height = 15;
 
             // background
-            guiGraphics.blitSprite(
-                    //? if >1.21.6 {
-                    RenderPipelines.GUI_TEXTURED,
-                    //?}
-                    BiggerFishMod.of("minigame"),
-                    x, y, width, height);
+            HudUtils.blitSprite(guiGraphics, BiggerFishMod.of("minigame"), x, y, width, height);
 
             int tickCount= mc.player.tickCount;
             int difficultySpeed = 185;

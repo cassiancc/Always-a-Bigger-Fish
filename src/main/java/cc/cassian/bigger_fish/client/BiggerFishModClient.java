@@ -1,5 +1,6 @@
 package cc.cassian.bigger_fish.client;
 
+import cc.cassian.asphodel.client.events.ClientEventDispatcher;
 import cc.cassian.bigger_fish.BiggerFishMod;
 import cc.cassian.bigger_fish.client.tooltip.ClientFishContainerTooltip;
 import cc.cassian.bigger_fish.helpers.ModHelpers;
@@ -24,6 +25,7 @@ import java.util.Objects;
 import java.util.function.Supplier;
 
 public class BiggerFishModClient {
+    public static ClientEventDispatcher EVENTS = new ClientEventDispatcher(BiggerFishMod.MOD_ID);
 
     public static ClientFishContainerTooltip getClientBaitedRodTooltip(TooltipComponent visualTooltipComponent) {
         if (visualTooltipComponent instanceof FishContainerTooltip(BundleContents contents, MutableComponent translatable)) {
@@ -31,20 +33,27 @@ public class BiggerFishModClient {
         } else return null;
     }
 
-    public static void addTooltips(ItemStack itemStack, Item.TooltipContext tooltipContext, TooltipFlag tooltipFlag, List<Component> list) {
-        var components = List.of(BiggerFishComponentTypes.HOOK_EFFECTS, BiggerFishComponentTypes.FISHING_LOOT, BiggerFishComponentTypes.SIZE);
-        for (Supplier<? extends DataComponentType<?>> component : components) {
-            if (itemStack.has(component.get())) {
-                ((TooltipProvider) Objects.requireNonNull(itemStack.get(component.get()))).addToTooltip(tooltipContext, component1->list.add(1, component1.copy().withStyle(ChatFormatting.GRAY)), tooltipFlag, itemStack.getComponents());
-            }
-            ItemStack baitFromRod = ModHelpers.getBaitFromRod(itemStack);
-            if (baitFromRod != null && baitFromRod.has(component.get())) {
-                ((TooltipProvider) Objects.requireNonNull(baitFromRod.get(component.get()))).addToTooltip(tooltipContext, component1->list.add(1, component1.copy().withStyle(ChatFormatting.GRAY)), tooltipFlag, itemStack.getComponents());
-            }
-        }
-    }
-
     public static boolean hasShiftDown() {
         return Minecraft.getInstance().hasShiftDown();
     }
+
+	public static void init() {
+		EVENTS.modifyItemTooltip(tooltipAccess -> {
+            var itemStack = tooltipAccess.stack();
+            var tooltipContext = tooltipAccess.info().getContext();
+            var tooltipFlag = tooltipAccess.info();
+            var list = tooltipAccess.lines();
+            var components = List.of(BiggerFishComponentTypes.HOOK_EFFECTS, BiggerFishComponentTypes.FISHING_LOOT, BiggerFishComponentTypes.SIZE);
+            for (DataComponentType<? extends Record> component : components) {
+                if (itemStack.has(component)) {
+                    ((TooltipProvider) Objects.requireNonNull(itemStack.get(component))).addToTooltip(tooltipContext, component1->list.add(1, component1.copy().withStyle(ChatFormatting.GRAY)), tooltipFlag, itemStack.getComponents());
+                }
+                ItemStack baitFromRod = ModHelpers.getBaitFromRod(itemStack);
+                if (baitFromRod != null && baitFromRod.has(component)) {
+                    ((TooltipProvider) Objects.requireNonNull(baitFromRod.get(component))).addToTooltip(tooltipContext, component1->list.add(1, component1.copy().withStyle(ChatFormatting.GRAY)), tooltipFlag, itemStack.getComponents());
+                }
+            }
+        });
+        EVENTS.registerRangeSelectItemProperty(BiggerFishMod.of("size"), SizeProperty.MAP_CODEC);
+	}
 }

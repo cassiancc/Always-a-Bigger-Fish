@@ -172,15 +172,12 @@ dependencies {
 
     implementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric-api")}")
 
+    implementation("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel_api")}+${property("deps.minecraft")}"){
+        exclude("net.fabricmc")
+    }
+
     implementation("com.terraformersmc:modmenu:${property("deps.modmenu")}")
 
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    include("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-
-    compileOnly("me.shedaniel.cloth:cloth-config-neoforge:19.0.147")
-    compileOnly("dev.isxander:yet-another-config-lib:${property("deps.yacl")}") {
-        isTransitive = false
-    }
     // Recipe Viewers
     compileOnly("cc.cassian.rrv:reliable-recipe-viewer-fabric:${property("deps.rrv")}")
     runtimeOnly("cc.cassian.rrv:reliable-recipe-viewer-fabric:${property("deps.rrv")}")
@@ -263,7 +260,7 @@ publishMods {
         minecraftVersions.add(property("deps.minecraft").toString())
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
-        optional("mcqoy")
+        requires("asphodel-api")
     }
 
     curseforge {
@@ -272,6 +269,7 @@ publishMods {
         minecraftVersions.add(property("deps.minecraft").toString())
         minecraftVersions.addAll(additionalVersions)
         requires("fabric-api")
+        requires("asphodel-api")
         client = true
         server = true
     }

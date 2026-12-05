@@ -11,9 +11,12 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
 import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.core.WritableRegistry;
 
 public final class BiggerFishFabricClient implements ClientModInitializer {
 //    public static final LayeredDraw.Layer LAYER = new MinigameLayer();
@@ -26,12 +29,12 @@ public final class BiggerFishFabricClient implements ClientModInitializer {
 //            layeredDrawerWrapper.addLayer(IdentifiedLayer.of(BiggerFishMod.of("minigame"), LAYER));
 //        });
 
-        EntityRenderers.register(BiggerFishEntityTypes.LEECH, ThrownItemRenderer::new);
-        EntityRenderers.register(BiggerFishEntityTypes.GRAPPLING_HOOK, GrapplingHookRenderer::new);
-        BlockEntityRenderers.register(BiggerFishBlockEntityTypes.FISH_BARREL_BLOCK_ENTITY, FishContainerRenderer::new);
-        BlockEntityRenderers.register(BiggerFishBlockEntityTypes.FISH_TRAP_BLOCK_ENTITY, FishContainerRenderer::new);
-        ItemTooltipCallback.EVENT.register(BiggerFishModClient::addTooltips);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, BiggerFishEntityTypes.LEECH, ThrownItemRenderer::new);
+        EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, BiggerFishEntityTypes.GRAPPLING_HOOK, GrapplingHookRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BiggerFishBlockEntityTypes.FISH_BARREL_BLOCK_ENTITY, FishContainerRenderer::new);
+        BlockEntityRenderers.register((WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER, BiggerFishBlockEntityTypes.FISH_TRAP_BLOCK_ENTITY, FishContainerRenderer::new);
         ClientTooltipComponentCallback.EVENT.register(BiggerFishModClient::getClientBaitedRodTooltip);
+        BiggerFishModClient.init();
     }
 }
 //?}

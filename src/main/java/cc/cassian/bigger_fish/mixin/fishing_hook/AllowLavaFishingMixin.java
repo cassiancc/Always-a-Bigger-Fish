@@ -1,6 +1,6 @@
 package cc.cassian.bigger_fish.mixin.fishing_hook;
 
-import cc.cassian.bigger_fish.Platform;
+import cc.cassian.bigger_fish.DataAttachments;
 import cc.cassian.bigger_fish.helpers.ModHelpers;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -9,6 +9,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -26,8 +27,8 @@ public class AllowLavaFishingMixin {
             } else {
                 data = offhandData;
             }
-            Platform.INSTANCE.setHookData(hook, data);
-            if (data.equals("netherite") && instance.is(FluidTags.LAVA))
+            DataAttachments.setHookData(hook, data);
+            if (data.equals("netherite") && instance.is(Fluids.LAVA))
                 return true;
             else return original.call(instance,tag);
         } else {

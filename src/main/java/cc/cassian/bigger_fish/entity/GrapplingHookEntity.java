@@ -238,7 +238,7 @@ public class GrapplingHookEntity extends Projectile {
     }
 
     @Override
-    protected void lerpPositionAndRotationStep(int stepsToTarget, double targetX, double targetY, double targetZ, double targetYRot, double targetXRot) {
+    public void lerpMotion(Vec3 movement) {
 
     }
 
@@ -326,7 +326,7 @@ public class GrapplingHookEntity extends Projectile {
         Vec3 deltaMovement = this.getDeltaMovement();
 
         BlockState blockState = level().getBlockState(result.getBlockPos());
-        level().playSound(null, this.getX(), this.getY(), this.getZ(), blockState.getSoundType().getHitSound(), SoundSource.PLAYERS,1F, 1);
+        level().playSound(null, this.getX(), this.getY(), this.getZ(), blockState.getSounds(level()).hitSound().get(), SoundSource.PLAYERS,1F, 1);
 
         Direction hitDirection = result.getDirection();
         Vec3 hitPos = result.getLocation();
@@ -351,7 +351,7 @@ public class GrapplingHookEntity extends Projectile {
                 level().addParticle(ParticleTypes.ITEM_SLIME, hitPos.x, hitPos.y, hitPos.z, reversedMovement.x, reversedMovement.y, reversedMovement.z);
             }
         } else {
-            this.playSound(SoundEvents.CHAIN_HIT, 0.5F, 0.75F);
+            this.playSound(SoundEvents.CHAIN.hitSound().get(), 0.5F, 0.75F);
             for (int particles = 3; particles > 0; particles--) {
                 Vec3 reversedMovement = deltaMovement.reverse().add(random.nextDouble()-0.5, random.nextDouble()-0.5, random.nextDouble()-0.5).normalize().scale(0.05);
                 level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, blockState), hitPos.x, hitPos.y, hitPos.z, reversedMovement.x, reversedMovement.y, reversedMovement.z);
@@ -461,7 +461,7 @@ public class GrapplingHookEntity extends Projectile {
         double playerVolume = player.getBbWidth() * player.getBbWidth() * player.getBbHeight();
         double entityVolume = entity.getBbWidth() * entity.getBbWidth() * entity.getBbHeight();
 
-        return Mth.clamp(entityVolume / playerVolume, 0.2, 3.0);
+        return Math.clamp(entityVolume / playerVolume, 0.2, 3.0);
     }
 
     private void updateOwnerInfo(@Nullable GrapplingHookEntity grapplingHook) {

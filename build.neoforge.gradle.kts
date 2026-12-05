@@ -219,7 +219,7 @@ publishMods {
         accessToken = env.MODRINTH_API_KEY.orNull()
         minecraftVersions.add(property("deps.minecraft").toString())
         minecraftVersions.addAll(additionalVersions)
-        optional("mcqoy")
+        requires("asphodel-api")
     }
 
     curseforge {
@@ -227,6 +227,7 @@ publishMods {
         accessToken = env.CURSEFORGE_API_KEY.orNull()
         minecraftVersions.add(property("deps.minecraft").toString())
         minecraftVersions.addAll(additionalVersions)
+        requires("asphodel-api")
         client = true
         server = true
     }

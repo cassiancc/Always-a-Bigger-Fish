@@ -1,6 +1,6 @@
 package cc.cassian.bigger_fish.mixin.fishing_hook;
 
-import cc.cassian.bigger_fish.Platform;
+import cc.cassian.bigger_fish.DataAttachments;
 import cc.cassian.bigger_fish.registry.BiggerFishTags;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.tags.FluidTags;
@@ -19,7 +19,7 @@ public class FireproofItemsMixin {
     private void fireproofItems(ItemStack fishingRod, CallbackInfoReturnable<Integer> cir, @Local ItemEntity itemEntity) {
         var hook = (FishingHook) (Object) this;
         if (fishingRod.is(BiggerFishTags.CAN_FISH_IN_LAVA) && hook.level().getFluidState(hook.blockPosition()).is(FluidTags.LAVA)) {
-            Platform.INSTANCE.makeFireproof(itemEntity);
+            DataAttachments.makeFireproof(itemEntity);
         }
     }
 }

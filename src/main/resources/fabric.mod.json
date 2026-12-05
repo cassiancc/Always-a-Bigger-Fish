@@ -38,23 +38,22 @@
     ]
   },
   "mixins": [
-    "bigger_fish.mixins.json",
-    "bigger_fish_fabric.mixins.json"
+    "bigger_fish.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.16.10",
     "fabric-api": ">=0.155.0",
-    "minecraft": ">26.2"
+    "minecraft": ">26.3",
+    "asphodel_api": ">=1.4.2"
   },
   "recommends": {
-    "rrv": ">=8.0.1"
+    "rrv": ">=9.0.0"
   },
   "suggests": {
     "item_descriptions": "*",
-    "cloth-config": "*",
     "modmenu": "*"
   },
   "breaks": {
-    "rrv": "<8.0.0"
+    "rrv": "<9.0.0"
   }
 }

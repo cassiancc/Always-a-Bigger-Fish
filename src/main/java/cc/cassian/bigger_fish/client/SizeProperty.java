@@ -14,7 +14,7 @@ public class SizeProperty implements RangeSelectItemModelProperty {
 	public static final MapCodec<SizeProperty> MAP_CODEC = MapCodec.unit(new SizeProperty());
 	@Override
 	public float get(ItemStack itemStack, @Nullable ClientLevel level, @Nullable ItemOwner owner, int seed) {
-		return itemStack.getOrDefault(BiggerFishComponentTypes.SIZE.get(), FishSize.ZERO).size();
+		return itemStack.getOrDefault(BiggerFishComponentTypes.SIZE, FishSize.ZERO).size();
 	}
 
 	@Override

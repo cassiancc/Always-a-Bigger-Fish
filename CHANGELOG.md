@@ -1,3 +1,8 @@
+## [1.2.5]
+
+### Fixed
+- Outdated recipe format on 26.3.
+
 ## [1.2.4]
 
 ### Added
