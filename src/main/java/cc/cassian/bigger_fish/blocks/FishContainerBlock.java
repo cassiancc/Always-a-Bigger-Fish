@@ -28,8 +28,6 @@ import org.jspecify.annotations.Nullable;
 import java.util.List;
 import java.util.function.Predicate;
 
-import static net.minecraft.world.level.block.ShulkerBoxBlock.CONTENTS;
-
 public abstract class FishContainerBlock extends Block implements EntityBlock {
 
 	public Predicate<ItemStack> allowedItems;
@@ -86,12 +84,12 @@ public abstract class FishContainerBlock extends Block implements EntityBlock {
 	@Override
 	protected List<ItemStack> getDrops(final BlockState state, net.minecraft.world.level.storage.loot.LootParams.Builder params) {
 		BlockEntity blockEntity = params.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
-		if (blockEntity instanceof FishContainerBlockEntity containerBlockEntity) {
-			params = params.withDynamicDrop(CONTENTS, output -> {
-				for (int i = 0; i < containerBlockEntity.getContainerSize(); i++) {
-					output.accept(containerBlockEntity.getItem(i));
-				}
-			});
+		if (blockEntity instanceof FishContainerBlockEntity containerBlockEntity && !containerBlockEntity.isEmpty()) {
+			// Preserve the stored fish on the dropped container item so breaking never
+			// loses them. This mirrors the creative-mode path in playerWillDestroy.
+			ItemStack itemStack = new ItemStack(state.getBlock());
+			itemStack.applyComponents(containerBlockEntity.collectComponents());
+			return List.of(itemStack);
 		}
 
 		return super.getDrops(state, params);
