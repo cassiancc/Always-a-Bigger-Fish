@@ -69,21 +69,41 @@ public class CommonEvents {
 	public static void tryInsertingIntoFishBarrel(Inventory inventory, ItemEntity itemEntity) {
 		Predicate<ItemStack> fishContainers = (stack) -> stack.is(BiggerFishTags.PICKS_UP_FISH);
 		ItemStack fish = itemEntity.getItem();
-		if (fish.is(BiggerFishTags.FISH) && inventory.hasAnyMatching(fishContainers)) {
+		if (!fish.is(BiggerFishTags.FISH)) {
+			return;
+		}
+		// A barrel held in the offhand takes priority, matching the mod's documentation.
+		ItemStack offhandContainer = inventory.player.getOffhandItem();
+		if (fishContainers.test(offhandContainer) && insertFish(offhandContainer, fish)) {
+			itemEntity.setItem(fish);
+			inventory.player.setItemInHand(InteractionHand.OFF_HAND, offhandContainer);
+			return;
+		}
+		if (inventory.hasAnyMatching(fishContainers)) {
 			inventory.getNonEquipmentItems().stream().filter(fishContainers).findFirst().ifPresent(fishContainer -> {
 				int index = inventory.findSlotMatchingItem(fishContainer);
-				if (fishContainer.has(DataComponents.BUNDLE_CONTENTS)) {
-					BundleContents bundleContents = fishContainer.get(DataComponents.BUNDLE_CONTENTS);
-					assert bundleContents != null;
-					BundleContents.Mutable mutable = bundleContents.asMutable();
-					int i = mutable.tryInsert(fish);
-					fish.setCount(fish.getCount() - i);
-					fishContainer.set(DataComponents.BUNDLE_CONTENTS, mutable.toImmutable());
+				if (insertFish(fishContainer, fish)) {
 					itemEntity.setItem(fish);
 					inventory.setItem(index, fishContainer);
 				}
 			});
 		}
+	}
+
+	private static boolean insertFish(ItemStack fishContainer, ItemStack fish) {
+		if (!fishContainer.has(DataComponents.BUNDLE_CONTENTS)) {
+			return false;
+		}
+		BundleContents bundleContents = fishContainer.get(DataComponents.BUNDLE_CONTENTS);
+		assert bundleContents != null;
+		BundleContents.Mutable mutable = bundleContents.asMutable();
+		int i = mutable.tryInsert(fish);
+		if (i <= 0) {
+			return false;
+		}
+		fish.setCount(fish.getCount() - i);
+		fishContainer.set(DataComponents.BUNDLE_CONTENTS, mutable.toImmutable());
+		return true;
 	}
 
 	public static void giveToPlayer(Player player, InteractionHand interactionHand, Level level, BlockPos pos, Direction direction, ItemStack stack) {
